@@ -1096,7 +1096,7 @@ return (
       {/* =================================================
           MOBILE DRAWER
       ================================================= */}
-
+      {menuOpen && (
       <aside
         aria-label="Navigation menu"
         aria-hidden={!menuOpen}
@@ -1487,6 +1487,7 @@ return (
           </div>
         </div>
       </aside>
+      )}
     </>
   );
 }
