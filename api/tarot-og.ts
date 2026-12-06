@@ -251,31 +251,31 @@ function createBrand(logoDataUri: string | null) {
   const logo = logoDataUri
     ? createElement("img", {
         src: logoDataUri,
-        width: 48,
-        height: 48,
+        width: 56,
+        height: 56,
         style: {
-          width: "48px",
-          height: "48px",
+          width: "56px",
+          height: "56px",
           objectFit: "cover",
           borderRadius: "50%",
         },
       })
-    : tarotIcon("heart", 28, "#ffffff");
+    : tarotIcon("heart", 32, "#ffffff");
 
   return el(
     "div",
     {
       display: "flex",
       alignItems: "center",
-      gap: "12px",
+      gap: "14px",
     },
     [
       el(
         "div",
         {
           display: "flex",
-          width: "60px",
-          height: "60px",
+          width: "70px",
+          height: "70px",
           alignItems: "center",
           justifyContent: "center",
           borderRadius: "50%",
@@ -297,7 +297,7 @@ function createBrand(logoDataUri: string | null) {
             "div",
             {
               display: "flex",
-              fontSize: "25px",
+              fontSize: "30px",
               fontWeight: 800,
               letterSpacing: "-0.5px",
               color: "#432d3f",
@@ -310,7 +310,7 @@ function createBrand(logoDataUri: string | null) {
             {
               display: "flex",
               marginTop: "4px",
-              fontSize: "12px",
+              fontSize: "15px",
               fontWeight: 600,
               color: "#a16d86",
             },
@@ -341,14 +341,14 @@ function createMiniCard(
       position: "absolute",
       left,
       top,
-      width: "112px",
-      height: "164px",
-      marginLeft: "-56px",
+      width: "128px",
+      height: "188px",
+      marginLeft: "-64px",
       display: "flex",
       flexDirection: "column",
       alignItems: "center",
       justifyContent: "center",
-      borderRadius: "20px",
+      borderRadius: "22px",
       background:
         "linear-gradient(155deg, #ffffff 0%, #fff7fa 60%, #fde9f1 100%)",
       border: "2px solid rgba(255,255,255,0.98)",
@@ -362,8 +362,8 @@ function createMiniCard(
         "div",
         {
           display: "flex",
-          width: "68px",
-          height: "68px",
+          width: "80px",
+          height: "80px",
           alignItems: "center",
           justifyContent: "center",
           borderRadius: "50%",
@@ -371,15 +371,15 @@ function createMiniCard(
           border: "3px solid #ffffff",
           boxShadow: "0 5px 14px rgba(245,66,114,0.12)",
         },
-        [tarotIcon(card.icon, 39, "#f54272")]
+        [tarotIcon(card.icon, 46, "#f54272")]
       ),
 
       el(
         "div",
         {
           display: "flex",
-          marginTop: "13px",
-          fontSize: "9px",
+          marginTop: "15px",
+          fontSize: "11px",
           fontWeight: 800,
           letterSpacing: "1.5px",
           color: "#b56e89",
@@ -391,8 +391,8 @@ function createMiniCard(
         "div",
         {
           display: "flex",
-          marginTop: "5px",
-          width: "80px",
+          marginTop: "6px",
+          width: "92px",
           height: "1px",
           background: "rgba(245,66,114,0.15)",
         }
@@ -414,31 +414,31 @@ function createMainTarotCard(
   const logo = logoDataUri
     ? createElement("img", {
         src: logoDataUri,
-        width: 82,
-        height: 82,
+        width: 96,
+        height: 96,
         style: {
-          width: "82px",
-          height: "82px",
+          width: "96px",
+          height: "96px",
           objectFit: "cover",
           borderRadius: "50%",
         },
       })
-    : tarotIcon("heart", 46, "#ffffff");
+    : tarotIcon("heart", 54, "#ffffff");
 
   return el(
     "div",
     {
       position: "absolute",
       left: "50%",
-      top: "28px",
-      width: "196px",
-      height: "292px",
-      marginLeft: "-98px",
+      top: "34px",
+      width: "236px",
+      height: "352px",
+      marginLeft: "-118px",
       display: "flex",
       flexDirection: "column",
       alignItems: "center",
       justifyContent: "flex-start",
-      borderRadius: "27px",
+      borderRadius: "30px",
       background:
         "linear-gradient(160deg, #ffffff 0%, #fff8fb 58%, #fdebf3 100%)",
       border: "3px solid rgba(255,255,255,0.99)",
@@ -452,9 +452,9 @@ function createMainTarotCard(
         "div",
         {
           display: "flex",
-          width: "120px",
-          height: "120px",
-          marginTop: "18px",
+          width: "144px",
+          height: "144px",
+          marginTop: "22px",
           alignItems: "center",
           justifyContent: "center",
           borderRadius: "50%",
@@ -469,8 +469,8 @@ function createMainTarotCard(
             "div",
             {
               display: "flex",
-              width: "98px",
-              height: "98px",
+              width: "118px",
+              height: "118px",
               alignItems: "center",
               justifyContent: "center",
               borderRadius: "50%",
@@ -487,11 +487,11 @@ function createMainTarotCard(
         "div",
         {
           display: "flex",
-          marginTop: "14px",
-          width: "165px",
+          marginTop: "16px",
+          width: "200px",
           justifyContent: "center",
           textAlign: "center",
-          fontSize: "19px",
+          fontSize: "23px",
           lineHeight: 1.05,
           fontWeight: 800,
           color: "#432d3f",
@@ -503,8 +503,8 @@ function createMainTarotCard(
         "div",
         {
           display: "flex",
-          marginTop: "7px",
-          fontSize: "9px",
+          marginTop: "8px",
+          fontSize: "11px",
           fontWeight: 800,
           letterSpacing: "1.3px",
           color: "#b36d89",
@@ -517,17 +517,17 @@ function createMainTarotCard(
         "div",
         {
           position: "absolute",
-          bottom: "7px",
+          bottom: "9px",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          width: "142px",
-          height: "28px",
+          width: "170px",
+          height: "33px",
           borderRadius: "999px",
           background: "#ffffff",
           border: "1px solid rgba(245,66,114,0.08)",
           boxShadow: "0 4px 12px rgba(92,49,70,0.08)",
-          fontSize: "9px",
+          fontSize: "11px",
           fontWeight: 800,
           letterSpacing: "1.1px",
           color: "#ad6684",
@@ -554,26 +554,26 @@ function createTarotSpread(
 
   const positions = [
     {
-      left: "13%",
-      top: "95px",
+      left: "17%",
+      top: "118px",
       rotation: "rotate(-13deg)",
       zIndex: 3,
     },
     {
-      left: "34%",
-      top: "48px",
+      left: "34.5%",
+      top: "58px",
       rotation: "rotate(-6deg)",
       zIndex: 5,
     },
     {
-      left: "66%",
-      top: "48px",
+      left: "65.5%",
+      top: "58px",
       rotation: "rotate(6deg)",
       zIndex: 5,
     },
     {
-      left: "87%",
-      top: "95px",
+      left: "83%",
+      top: "118px",
       rotation: "rotate(13deg)",
       zIndex: 3,
     },
@@ -583,24 +583,21 @@ function createTarotSpread(
     "div",
     {
       position: "relative",
-      width: "480px",
-      height: "330px",
+      width: "560px",
+      height: "420px",
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
     },
     [
-      /*
-       * Soft glow behind the 5-card spread
-       */
       el(
         "div",
         {
           position: "absolute",
-          left: "10px",
-          top: "25px",
-          width: "460px",
-          height: "290px",
+          left: "20px",
+          top: "35px",
+          width: "520px",
+          height: "370px",
           borderRadius: "50%",
           background:
             "radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,242,247,0.48) 48%, rgba(255,255,255,0) 75%)",
@@ -664,17 +661,19 @@ function createReadingArea(
     {
       display: "flex",
       flexDirection: "column",
+      alignItems: "center",
+      width: "100%",
     },
     [
       el(
         "div",
         {
           display: "flex",
-          fontSize: "13px",
+          fontSize: "17px",
           fontWeight: 800,
-          letterSpacing: "1.6px",
+          letterSpacing: "2px",
           color: "#b46e8a",
-          marginBottom: "7px",
+          marginBottom: "10px",
         },
         dateText.toUpperCase()
       ),
@@ -683,11 +682,12 @@ function createReadingArea(
         "div",
         {
           display: "flex",
-          fontSize: "36px",
+          fontSize: "52px",
           lineHeight: 1.05,
           fontWeight: 800,
-          letterSpacing: "-0.8px",
+          letterSpacing: "-1px",
           color: "#432d3f",
+          textAlign: "center",
         },
         `${name}'s Cosmic Tarot`
       ),
@@ -699,23 +699,24 @@ function createReadingArea(
     {
       display: "flex",
       flexDirection: "column",
-      padding: "18px 21px",
-      borderRadius: "21px",
+      padding: "26px 32px",
+      borderRadius: "26px",
       background: "#ffffff",
       border: "1px solid rgba(245,66,114,0.07)",
       boxShadow: "0 10px 25px rgba(94,49,72,0.07)",
-      marginTop: "14px",
+      marginTop: "26px",
+      width: "100%",
     },
     [
       el(
         "div",
         {
           display: "flex",
-          fontSize: "11px",
+          fontSize: "15px",
           fontWeight: 800,
-          letterSpacing: "1.5px",
+          letterSpacing: "1.8px",
           color: "#bf7895",
-          marginBottom: "8px",
+          marginBottom: "10px",
         },
         "TODAY'S LOVE MESSAGE"
       ),
@@ -724,7 +725,7 @@ function createReadingArea(
         "div",
         {
           display: "flex",
-          fontSize: "20px",
+          fontSize: "28px",
           lineHeight: 1.34,
           fontWeight: 500,
           color: "#5d414f",
@@ -739,24 +740,25 @@ function createReadingArea(
     {
       display: "flex",
       flexDirection: "column",
-      padding: "14px 20px",
-      marginTop: "11px",
-      borderRadius: "19px",
+      padding: "20px 30px",
+      marginTop: "18px",
+      borderRadius: "24px",
       background:
         "linear-gradient(135deg, #fff0f5 0%, #fde5ef 100%)",
       border: "1px solid rgba(245,66,114,0.06)",
       boxShadow: "0 7px 18px rgba(94,49,72,0.05)",
+      width: "100%",
     },
     [
       el(
         "div",
         {
           display: "flex",
-          fontSize: "10px",
+          fontSize: "14px",
           fontWeight: 800,
-          letterSpacing: "1.4px",
+          letterSpacing: "1.6px",
           color: "#b46b88",
-          marginBottom: "7px",
+          marginBottom: "9px",
         },
         "LOVE SECRET"
       ),
@@ -765,7 +767,7 @@ function createReadingArea(
         "div",
         {
           display: "flex",
-          fontSize: "16px",
+          fontSize: "24px",
           lineHeight: 1.3,
           fontWeight: 500,
           color: "#704b5c",
@@ -778,11 +780,13 @@ function createReadingArea(
   return el(
     "div",
     {
-      flex: 1,
       display: "flex",
       flexDirection: "column",
-      justifyContent: "center",
+      alignItems: "center",
+      width: "100%",
       paddingLeft: "2px",
+      paddingRight: "2px",
+      marginTop: "34px",
     },
     [title, message, secretBox]
   );
@@ -802,16 +806,16 @@ function createFooter() {
       display: "flex",
       alignItems: "center",
       justifyContent: "space-between",
-      paddingTop: "9px",
-      borderTop: "1px solid rgba(177,104,135,0.13)",
+      paddingTop: "20px",
+      borderTop: "2px solid rgba(177,104,135,0.13)",
     },
     [
       el(
         "div",
         {
           display: "flex",
-          fontSize: "12px",
-          fontWeight: 600,
+          fontSize: "20px",
+          fontWeight: 700,
           color: "#9b7184",
         },
         "A personalized cosmic reading from Loveons"
@@ -821,11 +825,11 @@ function createFooter() {
         "div",
         {
           display: "flex",
-          fontSize: "10px",
-          fontWeight: 500,
-          color: "#a98596",
+          fontSize: "18px",
+          fontWeight: 700,
+          color: "#c13e69",
         },
-        "Disclaimer: For entertainment purposes only"
+        "loveons.com"
       ),
     ]
   );
@@ -842,7 +846,7 @@ export default {
     const url = new URL(request.url, "https://loveons.com");
 
     const name =
-      url.searchParams.get("name")?.trim() || "Your";
+      url.searchParams.get("name")?.trim().slice(0, 40) || "Your";
 
     const birthDate =
       url.searchParams.get("birth") || "";
@@ -883,11 +887,11 @@ export default {
       ...baseCard,
       name: url.searchParams.get("card")?.trim().slice(0, 80) || baseCard.name,
       theme: url.searchParams.get("theme")?.trim().slice(0, 80) || baseCard.theme,
-      reading: url.searchParams.get("reading")?.trim().slice(0, 240) || baseCard.reading,
+      reading: url.searchParams.get("reading")?.trim().slice(0, 200) || baseCard.reading,
     };
 
     const secret =
-      url.searchParams.get("secret")?.trim().slice(0, 240) || LOVE_SECRETS[secretIndex];
+      url.searchParams.get("secret")?.trim().slice(0, 200) || LOVE_SECRETS[secretIndex];
 
     const dateText =
       getDateText(date);
@@ -910,7 +914,7 @@ export default {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        padding: "12px 22px",
+        padding: "15px 28px",
         borderRadius: "999px",
         background: "rgba(255,255,255,0.90)",
         border: "1px solid rgba(245,66,114,0.08)",
@@ -922,9 +926,9 @@ export default {
           "div",
           {
             display: "flex",
-            fontSize: "15px",
+            fontSize: "19px",
             fontWeight: 800,
-            letterSpacing: "1.8px",
+            letterSpacing: "2px",
             color: "#87536e",
           },
           "COSMIC LOVE TAROT"
@@ -939,7 +943,7 @@ export default {
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        marginBottom: "3px",
+        marginBottom: "10px",
       },
       [brand, headerBadge]
     );
@@ -970,8 +974,8 @@ export default {
         width: "100%",
         flex: 1,
         display: "flex",
+        flexDirection: "column",
         alignItems: "center",
-        gap: "24px",
       },
       [spread, reading]
     );
@@ -985,64 +989,55 @@ export default {
     const image = el(
       "div",
       {
-        width: "1200px",
-        height: "630px",
+        width: "1080px",
+        height: "1920px",
         display: "flex",
         flexDirection: "column",
-        padding: "27px 48px 17px 48px",
+        padding: "56px 72px 40px 72px",
         position: "relative",
         overflow: "hidden",
         fontFamily: "sans-serif",
         background:
-          "linear-gradient(135deg, #fffafb 0%, #fff5f8 48%, #fffafd 100%)",
+          "linear-gradient(170deg, #fffafb 0%, #fff5f8 48%, #ffeef5 100%)",
         color: "#432d3f",
       },
       [
-        /*
-         * Top-right pink glow
-         */
         el(
           "div",
           {
             position: "absolute",
-            right: "-120px",
-            top: "-210px",
-            width: "530px",
-            height: "530px",
+            right: "-240px",
+            top: "-360px",
+            width: "880px",
+            height: "880px",
             borderRadius: "50%",
             background:
               "radial-gradient(circle, rgba(250,183,207,0.28) 0%, rgba(250,183,207,0) 70%)",
           }
         ),
 
-        /*
-         * Bottom-left pink glow
-         */
         el(
           "div",
           {
             position: "absolute",
-            left: "-180px",
-            bottom: "-250px",
-            width: "540px",
-            height: "540px",
+            left: "-300px",
+            bottom: "-420px",
+            width: "920px",
+            height: "920px",
             borderRadius: "50%",
             background:
               "radial-gradient(circle, rgba(250,190,211,0.25) 0%, rgba(250,190,211,0) 70%)",
           }
         ),
 
-        /*
-         * White center glow
-         */
         el(
           "div",
           {
             position: "absolute",
-            left: "30px",
-            top: "170px",
-            width: "500px",
-            height: "340px",
+            left: "60px",
+            top: "560px",
+            width: "960px",
+            height: "620px",
             borderRadius: "50%",
             background:
               "radial-gradient(circle, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0) 72%)",
@@ -1060,8 +1055,8 @@ export default {
     return new ImageResponse(
       image,
       {
-        width: 1200,
-        height: 630,
+        width: 1080,
+        height: 1920,
       }
     );
   },

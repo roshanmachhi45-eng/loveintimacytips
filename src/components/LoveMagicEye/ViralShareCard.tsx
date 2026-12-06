@@ -55,12 +55,14 @@ export default function ViralShareCard({
   const timeStr = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   const isFinished = secondsLeft === 0;
 
+  const shareName = config.name.trim() || 'Your Partner';
+  const shareParams = new URLSearchParams({ name: shareName });
   const shareUrl = typeof window !== 'undefined'
-    ? `${window.location.origin}/love-magic-eye`
-    : 'https://www.loveons.com/love-magic-eye';
+    ? `${window.location.origin}/share/magic-eye?${shareParams.toString()}`
+    : `https://www.loveons.com/share/magic-eye?${shareParams.toString()}`;
 
-  const shareTitle = `${config.name.trim() || 'Your Partner'}'s Custom Relationship Aura Chart`;
-  const shareDescription = `Check out our custom Relationship Aura Chart! Can you decode the hidden 3D energy of ${config.name.trim() || 'your partner'}?`;
+  const shareTitle = `${shareName}'s Custom Relationship Aura Chart`;
+  const shareDescription = `Check out our custom Relationship Aura Chart! Can you decode the hidden 3D energy of ${shareName}?`;
 
   const shareText = `${shareDescription} Try Love Magic Eye on Loveons.com!`;
 

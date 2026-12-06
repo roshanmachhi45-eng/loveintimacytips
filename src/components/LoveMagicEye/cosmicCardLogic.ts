@@ -4,6 +4,7 @@ import type { MagicEyeConfig } from './types';
 export interface CosmicDailyResult {
   planetName: string;
   gemstoneName: string;
+  paletteName: string;
   background: string;
   primaryColor: string;
   secondaryColor: string;
@@ -15,6 +16,7 @@ const COSMIC_RESULTS = [
   {
     planetName: 'Venus',
     gemstoneName: 'Opal',
+    paletteName: 'Mystic Cosmic',
     background: '#260b3f',
     primaryColor: '#ff69c9',
     secondaryColor: '#c084fc',
@@ -24,6 +26,7 @@ const COSMIC_RESULTS = [
   {
     planetName: 'Moon',
     gemstoneName: 'Moonstone',
+    paletteName: 'Galactic Sapphire',
     background: '#101d43',
     primaryColor: '#a5d8ff',
     secondaryColor: '#c4b5fd',
@@ -33,6 +36,7 @@ const COSMIC_RESULTS = [
   {
     planetName: 'Mars',
     gemstoneName: 'Ruby',
+    paletteName: 'Sunset Crimson',
     background: '#3b102d',
     primaryColor: '#ff5577',
     secondaryColor: '#ff9a8b',
@@ -42,6 +46,7 @@ const COSMIC_RESULTS = [
   {
     planetName: 'Jupiter',
     gemstoneName: 'Citrine',
+    paletteName: 'Gold Shimmer',
     background: '#38200b',
     primaryColor: '#ffd166',
     secondaryColor: '#ff9f43',
@@ -51,6 +56,7 @@ const COSMIC_RESULTS = [
   {
     planetName: 'Saturn',
     gemstoneName: 'Amethyst',
+    paletteName: 'Mystic Cosmic',
     background: '#20143f',
     primaryColor: '#c4a7ff',
     secondaryColor: '#8b7bff',
@@ -60,6 +66,7 @@ const COSMIC_RESULTS = [
   {
     planetName: 'Mercury',
     gemstoneName: 'Emerald',
+    paletteName: 'Emerald Magic',
     background: '#082e2b',
     primaryColor: '#62e6b5',
     secondaryColor: '#67d4e8',
@@ -69,6 +76,7 @@ const COSMIC_RESULTS = [
   {
     planetName: 'Sun',
     gemstoneName: 'Sunstone',
+    paletteName: 'Sunset Crimson',
     background: '#421b12',
     primaryColor: '#ffb45e',
     secondaryColor: '#ff6f61',
@@ -78,6 +86,7 @@ const COSMIC_RESULTS = [
   {
     planetName: 'Venus',
     gemstoneName: 'Rose Quartz',
+    paletteName: 'Sunset Crimson',
     background: '#40142f',
     primaryColor: '#ffa6d5',
     secondaryColor: '#e7a7ff',
@@ -87,6 +96,7 @@ const COSMIC_RESULTS = [
   {
     planetName: 'Moon',
     gemstoneName: 'Pearl',
+    paletteName: 'Galactic Sapphire',
     background: '#172b48',
     primaryColor: '#e0e7ff',
     secondaryColor: '#91c8ff',
@@ -96,6 +106,7 @@ const COSMIC_RESULTS = [
   {
     planetName: 'Mars',
     gemstoneName: 'Red Garnet',
+    paletteName: 'Sunset Crimson',
     background: '#390e24',
     primaryColor: '#ff668a',
     secondaryColor: '#d94675',
@@ -105,6 +116,7 @@ const COSMIC_RESULTS = [
   {
     planetName: 'Jupiter',
     gemstoneName: 'Yellow Sapphire',
+    paletteName: 'Gold Shimmer',
     background: '#211b43',
     primaryColor: '#ffe08a',
     secondaryColor: '#a9a4ff',
@@ -114,6 +126,7 @@ const COSMIC_RESULTS = [
   {
     planetName: 'Saturn',
     gemstoneName: 'Blue Sapphire',
+    paletteName: 'Galactic Sapphire',
     background: '#111b42',
     primaryColor: '#82aaff',
     secondaryColor: '#b9a0ff',
@@ -123,6 +136,7 @@ const COSMIC_RESULTS = [
   {
     planetName: 'Mercury',
     gemstoneName: 'Peridot',
+    paletteName: 'Emerald Magic',
     background: '#123324',
     primaryColor: '#c1f27a',
     secondaryColor: '#54dfb2',
@@ -132,6 +146,7 @@ const COSMIC_RESULTS = [
   {
     planetName: 'Sun',
     gemstoneName: 'Ruby',
+    paletteName: 'Sunset Crimson',
     background: '#431b18',
     primaryColor: '#ffc078',
     secondaryColor: '#ff758f',
@@ -190,6 +205,7 @@ export function getCosmicDailyResult(
   return {
     planetName: result.planetName,
     gemstoneName: result.gemstoneName,
+    paletteName: result.paletteName,
     background: result.background,
     primaryColor: result.primaryColor,
     secondaryColor: result.secondaryColor,

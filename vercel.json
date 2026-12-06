@@ -47,6 +47,10 @@
       "destination": "/api/love-share"
     },
     {
+      "source": "/share/magic-eye",
+      "destination": "/api/magic-eye-share"
+    },
+    {
       "source": "/((?!api|assets|images|\\.well-known|favicon.ico|_next|loveons-logo.svg).*)",
       "destination": "/index.html"
     }

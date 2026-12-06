@@ -99,11 +99,11 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
   />
   <meta
     property="og:image:width"
-    content="1200"
+    content="1080"
   />
   <meta
     property="og:image:height"
-    content="630"
+    content="1920"
   />
   <meta
     property="og:url"

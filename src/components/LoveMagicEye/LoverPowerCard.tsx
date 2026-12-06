@@ -10,7 +10,7 @@ interface LoverPowerCardProps {
 const DISCLAIMER =
   'Disclaimer: For entertainment and romantic inspiration only. Not a scientific prediction.';
 
-const SITE_URL = 'https://loveons.com/';
+const SITE_URL = 'https://loveons.com/lover-astro-card';
 
 function StarField() {
   const stars = [
@@ -388,8 +388,16 @@ export default function LoverPowerCard({
     result.loveMessage
   );
 
+  const shareParams = new URLSearchParams({
+    name: config.name.trim() || 'Your Love',
+    palette: result.paletteName || '',
+  });
+  const shareParamsString = shareParams.toString();
+  const shareLink = `${SITE_URL}${shareParamsString ? `?${shareParamsString}` : ''}`;
+  const shareImageUrl = `https://www.loveons.com/api/magic-eye-og?${shareParamsString}`;
+
   const encodedMessage = encodeURIComponent(shareMessage);
-  const encodedUrl = encodeURIComponent(SITE_URL);
+  const encodedUrl = encodeURIComponent(shareLink);
 
   const shareToWhatsApp = () => {
     window.open(
@@ -421,7 +429,7 @@ export default function LoverPowerCard({
     );
 
     window.open(
-      `https://pinterest.com/pin/create/button/?url=${encodedUrl}&description=${description}`,
+      `https://pinterest.com/pin/create/button/?url=${encodedUrl}&media=${encodeURIComponent(shareImageUrl)}&description=${description}`,
       '_blank',
       'noopener,noreferrer'
     );
@@ -448,7 +456,7 @@ export default function LoverPowerCard({
       await navigator.share({
         title: `The Universe of ${name} | Loveons`,
         text: shareMessage,
-        url: SITE_URL,
+        url: shareLink,
       });
       setShareStatus('Share menu opened successfully.');
     } catch (error) {
