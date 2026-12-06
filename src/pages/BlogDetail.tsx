@@ -1388,7 +1388,7 @@ useLayoutEffect(() => {
                             <span className="flex items-center gap-2">
                                 <img
                                     src="/images/rocksy-avatar.webp"
-                                    alt="Rocksy"
+                                    alt=""
                                     width={20}
                                     height={20}
                                     className="h-5 w-5 rounded-full object-cover border border-rose-100 shadow-sm"
