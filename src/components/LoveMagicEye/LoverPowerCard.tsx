@@ -10,8 +10,6 @@ interface LoverPowerCardProps {
 const DISCLAIMER =
   'Disclaimer: For entertainment and romantic inspiration only. Not a scientific prediction.';
 
-const SITE_URL = 'https://loveons.com/lover-astro-card';
-
 function StarField() {
   const stars = [
     [8, 12, 1.4],
@@ -359,7 +357,7 @@ function makeShareMessage(
     '',
     '✨ Let the universe inspire your love story.',
     '',
-    `Discover your cosmic love card on Loveons: ${SITE_URL}`,
+    `Discover your cosmic love card on Loveons: https://www.loveons.com/lover-astro-card`,
     '',
     DISCLAIMER,
   ].join('\n');
@@ -390,10 +388,16 @@ export default function LoverPowerCard({
 
   const shareParams = new URLSearchParams({
     name: config.name.trim() || 'Your Love',
-    palette: result.paletteName || '',
+    planet: result.planetName,
+    gem: result.gemstoneName,
+    msg: result.loveMessage,
+    c1: result.primaryColor.replace('#', ''),
+    c2: result.secondaryColor.replace('#', ''),
+    cg: result.glowColor.replace('#', ''),
+    bg: result.background.replace('#', ''),
   });
   const shareParamsString = shareParams.toString();
-  const shareLink = `${SITE_URL}${shareParamsString ? `?${shareParamsString}` : ''}`;
+  const shareLink = `https://www.loveons.com/share/magic-eye?${shareParamsString}`;
   const shareImageUrl = `https://www.loveons.com/api/magic-eye-og?${shareParamsString}`;
 
   const encodedMessage = encodeURIComponent(shareMessage);

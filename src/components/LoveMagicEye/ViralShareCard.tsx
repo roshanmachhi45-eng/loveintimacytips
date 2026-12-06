@@ -56,13 +56,16 @@ export default function ViralShareCard({
   const isFinished = secondsLeft === 0;
 
   const shareName = config.name.trim() || 'Your Partner';
-  const shareParams = new URLSearchParams({ name: shareName });
+  const toolUrl = typeof window !== 'undefined'
+    ? `${window.location.origin}/lover-astro-card?name=${encodeURIComponent(shareName)}`
+    : `https://www.loveons.com/lover-astro-card?name=${encodeURIComponent(shareName)}`;
   const shareUrl = typeof window !== 'undefined'
-    ? `${window.location.origin}/share/magic-eye?${shareParams.toString()}`
-    : `https://www.loveons.com/share/magic-eye?${shareParams.toString()}`;
+    ? `${window.location.origin}/share/magic-eye?name=${encodeURIComponent(shareName)}`
+    : `https://www.loveons.com/share/magic-eye?name=${encodeURIComponent(shareName)}`;
+  const shareImageUrl = `https://www.loveons.com/api/magic-eye-og?name=${encodeURIComponent(shareName)}`;
 
-  const shareTitle = `${shareName}'s Custom Relationship Aura Chart`;
-  const shareDescription = `Check out our custom Relationship Aura Chart! Can you decode the hidden 3D energy of ${shareName}?`;
+  const shareTitle = `The Universe of ${shareName}`;
+  const shareDescription = `${shareName}'s personalized cosmic love card. Discover yours on Loveons.`;
 
   const shareText = `${shareDescription} Try Love Magic Eye on Loveons.com!`;
 
@@ -71,7 +74,7 @@ export default function ViralShareCard({
   };
 
   const handleWhatsApp = () => {
-    openShare(`https://wa.me/?text=${encodeURIComponent(`${shareText}\n\n${shareUrl}`)}`);
+    openShare(`https://wa.me/?text=${encodeURIComponent(`${shareText}\n\n${toolUrl}`)}`);
   };
 
   const handleFacebook = () => {
@@ -79,11 +82,11 @@ export default function ViralShareCard({
   };
 
   const handleX = () => {
-    openShare(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`);
+    openShare(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(toolUrl)}`);
   };
 
   const handleTelegram = () => {
-    openShare(`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`);
+    openShare(`https://t.me/share/url?url=${encodeURIComponent(toolUrl)}&text=${encodeURIComponent(shareText)}`);
   };
 
   const handleInstagram = () => {
@@ -92,7 +95,7 @@ export default function ViralShareCard({
       navigator.share({
         title: shareTitle,
         text: shareText,
-        url: shareUrl,
+        url: toolUrl,
       }).catch(() => {
         copyToClipboard();
       });
@@ -102,11 +105,11 @@ export default function ViralShareCard({
   };
 
   const handlePinterest = () => {
-    // Use the canvas data URL directly as the pinnable image media
+    // Prefer the personalized OG portrait image; fall back to the stereogram canvas
     const pinUrl =
       `https://www.pinterest.com/pin/create/button/` +
-      `?url=${encodeURIComponent(shareUrl)}` +
-      `&media=${encodeURIComponent(canvasDataUrl || shareUrl)}` +
+      `?url=${encodeURIComponent(toolUrl)}` +
+      `&media=${encodeURIComponent(canvasDataUrl || shareImageUrl)}` +
       `&description=${encodeURIComponent(shareDescription)}`;
     openShare(pinUrl);
   };
@@ -117,7 +120,7 @@ export default function ViralShareCard({
         await navigator.share({
           title: shareTitle,
           text: shareText,
-          url: shareUrl,
+          url: toolUrl,
         });
       } catch {
         // user cancelled
@@ -128,7 +131,7 @@ export default function ViralShareCard({
   };
 
   const copyToClipboard = () => {
-    const text = `${shareText}\n\n${shareUrl}`;
+    const text = `${shareText}\n\n${toolUrl}`;
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text);
     }
