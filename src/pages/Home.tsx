@@ -535,8 +535,8 @@ const closeCosmicTarot = () => {
                 </div>
 
 <h1 className="max-w-xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.6rem] xl:text-[4rem]">
-  <span className="block text-purple-600">Build</span>
-  <span className="block text-purple-600">Authentic</span>
+  <span className="block text-purple-600">Build</span>{" "}
+  <span className="block text-purple-600">Authentic</span>{" "}
   <span className="mt-1 block text-rose-500 lg:bg-gradient-to-r lg:from-rose-500 lg:via-pink-500 lg:to-purple-500 lg:bg-clip-text lg:text-transparent">
     Connections Beyond the Screen
   </span>
@@ -581,25 +581,24 @@ const closeCosmicTarot = () => {
                   </button>
 
                 </div>
+<div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-slate-400 sm:text-sm">
 
-                <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-slate-400 sm:text-sm">
+  <span className="inline-flex items-center gap-1.5">
+    <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
+    Personalized guidance
+  </span>{" "}
 
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
-                    Personalized guidance
-                  </span>
+  <span className="inline-flex items-center gap-1.5">
+    <span className="h-1.5 w-1.5 rounded-full bg-purple-400" />
+    Cosmic readings
+  </span>{" "}
 
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-purple-400" />
-                    Cosmic readings
-                  </span>
+  <span className="inline-flex items-center gap-1.5">
+    <span className="h-1.5 w-1.5 rounded-full bg-pink-400" />
+    Interactive Tools
+  </span>
 
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-pink-400" />
-                    Interactive Tools
-                  </span>
-
-                </div>
+</div>
 
               </div>
               
