@@ -46,13 +46,14 @@ export default function Footer() {
             aria-label="Footer navigation"
           >
             {footerLinks.map((link) => (
-              <Link
-                key={link.label}
-                to={link.to}
-                className="font-medium transition-colors hover:text-rose-600"
-              >
-                {link.label}
-              </Link>
+              <span key={link.label}>
+                <Link
+                  to={link.to}
+                  className="font-medium transition-colors hover:text-rose-600"
+                >
+                  {link.label}
+                </Link>{" "}
+              </span>
             ))}
           </nav>
 
