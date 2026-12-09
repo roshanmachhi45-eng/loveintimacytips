@@ -57,6 +57,10 @@ const CosmicTarot = lazy(
 );
 
 // LOVE MAGIC EYE
+// NEW INTERACTIVE TOOLS
+const SituationshipQuiz = lazy(
+  () => import('./pages/tools/SituationshipQuiz')
+);
 const LoveMagicEye = lazy(
   () => import('./components/LoveMagicEye')
 );
@@ -150,14 +154,12 @@ export default function App() {
               element={<Disclaimer />}
             />
 
-
             {/* TERMS & CONDITIONS */}
 
             <Route
               path="/terms"
               element={<Terms />}
             />
-
 
             {/* COSMIC TAROT */}
 
@@ -167,11 +169,21 @@ export default function App() {
             />
 
             {/* LOVE MAGIC EYE */}
+                        {/* LOVE MAGIC EYE (REDIRECT TO /tools/lover-astro-card) */}
+            <Route
+              path="/lover-astro-card"
+              element={<Navigate to="/tools/lover-astro-card" replace />}
+            />
+            <Route
+              path="/tools/lover-astro-card"
+              element={<LoveMagicEye />}
+            />
 
-<Route
-  path="/lover-astro-card"
-  element={<LoveMagicEye />}
-/> 
+            {/* INTERACTIVE RELATIONSHIP QUIZZES & TOOLS */}
+            <Route
+              path="/tools/situationship-quiz"
+              element={<SituationshipQuiz />}
+            />
             {/* =========================================
                 BLOG LISTING
 
