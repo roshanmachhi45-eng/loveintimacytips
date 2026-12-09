@@ -557,47 +557,52 @@ return (
                 lg:flex
               "
             >
-              <div className="mr-2 hidden lg:block">
-  {user ? (
-    <div className="flex items-center gap-2 bg-rose-50/50 border border-rose-100 rounded-full pl-1.5 pr-3 py-1">
-      {user.photoURL ? (
-        <img src={user.photoURL} alt="Profile" className="h-6 w-6 rounded-full object-cover" />
-      ) : (
-        <div className="h-6 w-6 bg-rose-200 text-rose-700 flex items-center justify-center rounded-full text-xs font-bold">
-          <UserIcon className="h-3.5 w-3.5" />
-        </div>
-      )}
-      <span className="text-xs font-medium text-gray-700 max-w-[80px] truncate">
-        {user.displayName || 'User'}
-      </span>
-      <button onClick={handleLogout} title="Logout" className="text-gray-400 hover:text-rose-600 ml-1 transition">
-        <LogOut className="h-3.5 w-3.5" />
-      </button>
-    </div>
-    ) : (
-    <div className="flex flex-col items-end shrink-0">
-      <button
-        onClick={handleLogin}
-        disabled={authLoading}
-        title="Login / Sign Up"
-        aria-label="Login or Sign Up"
-        className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-sm hover:opacity-90 active:scale-95 transition disabled:opacity-60"
-      >
-        {authLoading ? (
-          <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-        ) : (
-          <UserIcon className="h-5 w-5" />
-        )}
-      </button>
+              {/* DESKTOP SEARCH ICON (BEFORE HOME) */}
+              <div className="relative mr-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchOpen((current) => !current);
+                    setMenuOpen(false);
+                    setDesktopCategoriesOpen(false);
+                    setMobileCategoriesOpen(false);
+                    setDesktopToolsOpen(false);
+                    setMobileToolsOpen(false);
+                  }}
+                  aria-label={searchOpen ? 'Close search' : 'Open search'}
+                  aria-expanded={searchOpen}
+                  className="flex h-10 w-10 items-center justify-center rounded-xl text-gray-600 transition-all duration-200 hover:bg-rose-50 hover:text-rose-600 focus:outline-none focus:ring-2 focus:ring-rose-200"
+                >
+                  {searchOpen ? (
+                    <X className="h-5 w-5" />
+                  ) : (
+                    <Search className="h-5 w-5" />
+                  )}
+                </button>
 
-      {authError && (
-        <p className="text-[11px] text-rose-500 mt-2 max-w-[280px] whitespace-normal break-words text-left">
-          {authError}
-        </p>
-      )}
-    </div>
-  )}
-</div>
+                {searchOpen && (
+                  <form
+                    onSubmit={submitSearch}
+                    className="absolute left-0 top-[52px] z-[140] flex w-[340px] items-center overflow-hidden rounded-2xl border border-rose-100 bg-white p-1 shadow-[0_20px_60px_rgba(244,63,94,0.18)]"
+                  >
+                    <Search className="ml-3 h-4 w-4 shrink-0 text-gray-400" />
+                    <input
+                      ref={searchRef}
+                      value={searchValue}
+                      onChange={(event) => setSearchValue(event.target.value)}
+                      placeholder="Search Loveons..."
+                      aria-label="Search Loveons"
+                      className="min-w-0 flex-1 border-0 bg-transparent px-2.5 py-3 text-sm text-gray-700 outline-none placeholder:text-gray-400"
+                    />
+                    <button
+                      type="submit"
+                      className="mr-1 rounded-xl bg-rose-500 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-rose-600"
+                    >
+                      Search
+                    </button>
+                  </form>
+                )}
+              </div>
 
               {/* HOME */}
 
@@ -918,167 +923,139 @@ return (
                   </div>
                 )}
               </div>
-
-              {/* ABOUT */}
-
-              <Link
-                to="/about"
-                onClick={closeEverything}
-                className={`
-                  flex items-center gap-1.5
-                  rounded-xl px-3.5 py-2.5
-                  text-sm font-semibold
-                  transition-all duration-200
-                  ${
-                    location.pathname === '/about'
-                      ? 'bg-rose-50 text-rose-600'
-                      : 'text-gray-600 hover:bg-rose-50 hover:text-rose-600'
-                  }
-                `}
-              >
-                <Info className="h-4 w-4" />
-                About Us
-              </Link>
             </nav>
 
             {/* ===========================================
                 SEARCH
             ============================================ */}
 
-            <div className="relative z-[130] ml-auto lg:ml-2 flex items-center gap-1.5 sm:gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchOpen(
-                    (current) => !current
-                  );
-
-                  setMenuOpen(false);
-                  setDesktopCategoriesOpen(false);
-                  setMobileCategoriesOpen(false);
-                  setDesktopToolsOpen(false);
-                  setMobileToolsOpen(false);
-                }}
-                aria-label={
-                  searchOpen
-                    ? 'Close search'
-                    : 'Open search'
-                }
-                aria-expanded={searchOpen}
-                className="
-                  flex h-8 w-8
-                  items-center justify-center sm:h-10 sm:w-10
-                  rounded-xl
-                  text-gray-600
-                  transition-all duration-200
-                  hover:bg-rose-50
-                  hover:text-rose-600
-                  focus:outline-none
-                  focus:ring-2
-                  focus:ring-rose-200
-                "
-              >
-                {searchOpen ? (
-                  <X className="h-5 w-5" />
-                ) : (
-                  <Search className="h-5 w-5" />
-                )}
-              </button>
-
-              {searchOpen && (
-                <form
-                  onSubmit={submitSearch}
-                  className="
-                    absolute right-0 top-[52px]
-                    z-[140]
-                    flex w-[280px]
-                    items-center
-                    overflow-hidden
-                    rounded-2xl
-                    border border-rose-100
-                    bg-white
-                    p-1
-                    shadow-[0_20px_60px_rgba(244,63,94,0.18)]
-                    sm:w-[340px]
-                  "
+                        <div className="relative z-[130] ml-auto lg:ml-4 flex items-center gap-1.5 sm:gap-2">
+              {/* MOBILE SEARCH (ONLY MOBILE/TABLET) */}
+              <div className="lg:hidden">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchOpen((current) => !current);
+                    setMenuOpen(false);
+                    setDesktopCategoriesOpen(false);
+                    setMobileCategoriesOpen(false);
+                    setDesktopToolsOpen(false);
+                    setMobileToolsOpen(false);
+                  }}
+                  aria-label={searchOpen ? 'Close search' : 'Open search'}
+                  aria-expanded={searchOpen}
+                  className="flex h-8 w-8 items-center justify-center sm:h-10 sm:w-10 rounded-xl text-gray-600 transition-all duration-200 hover:bg-rose-50 hover:text-rose-600 focus:outline-none focus:ring-2 focus:ring-rose-200"
                 >
-                  <Search className="ml-3 h-4 w-4 shrink-0 text-gray-400" />
+                  {searchOpen ? (
+                    <X className="h-5 w-5" />
+                  ) : (
+                    <Search className="h-5 w-5" />
+                  )}
+                </button>
 
-                  <input
-                    ref={searchRef}
-                    value={searchValue}
-                    onChange={(event) =>
-                      setSearchValue(
-                        event.target.value
-                      )
-                    }
-                    placeholder="Search Loveons..."
-                    aria-label="Search Loveons"
-                    className="
-                      min-w-0 flex-1
-                      border-0
-                      bg-transparent
-                      px-2.5 py-3
-                      text-sm
-                      text-gray-700
-                      outline-none
-                      placeholder:text-gray-400
-                    "
-                  />
-
-                  <button
-                    type="submit"
-                    className="
-                      mr-1
-                      rounded-xl
-                      bg-rose-500
-                      px-3 py-2
-                      text-xs font-semibold
-                      text-white
-                      transition-colors
-                      hover:bg-rose-600
-                    "
+                {searchOpen && (
+                  <form
+                    onSubmit={submitSearch}
+                    className="absolute right-0 top-[52px] z-[140] flex w-[280px] items-center overflow-hidden rounded-2xl border border-rose-100 bg-white p-1 shadow-[0_20px_60px_rgba(244,63,94,0.18)] sm:w-[340px]"
                   >
-                    Search
-                  </button>
-                </form>
-              )}
+                    <Search className="ml-3 h-4 w-4 shrink-0 text-gray-400" />
+                    <input
+                      ref={searchRef}
+                      value={searchValue}
+                      onChange={(event) => setSearchValue(event.target.value)}
+                      placeholder="Search Loveons..."
+                      aria-label="Search Loveons"
+                      className="min-w-0 flex-1 border-0 bg-transparent px-2.5 py-3 text-sm text-gray-700 outline-none placeholder:text-gray-400"
+                    />
+                    <button
+                      type="submit"
+                      className="mr-1 rounded-xl bg-rose-500 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-rose-600"
+                    >
+                      Search
+                    </button>
+                  </form>
+                )}
+              </div>
+
+              {/* MOBILE PROFILE ICON */}
               <div className="lg:hidden flex items-center">
-  {user ? (
-    <div className="h-8 w-8 rounded-full overflow-hidden border border-rose-100 shrink-0">
-      {user.photoURL ? (
-        <img src={user.photoURL} alt="Profile" className="h-full w-full object-cover" />
-      ) : (
-        <div className="h-full w-full bg-rose-200 text-rose-700 flex items-center justify-center text-xs font-bold">
-          <UserIcon className="h-4 w-4" />
-        </div>
-      )}
-    </div>
-    ) : (
-    <div className="flex flex-col items-end shrink-0">
-      <button
-        onClick={handleLogin}
-        disabled={authLoading}
-        title="Login / Sign Up"
-        aria-label="Login or Sign Up"
-        className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-sm active:scale-95 transition disabled:opacity-60"
-      >
-        {authLoading ? (
-          <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
-        ) : (
-          <UserIcon className="h-4 w-4 sm:h-5 sm:w-5" />
-        )}
-      </button>
+                {user ? (
+                  <div className="h-8 w-8 rounded-full overflow-hidden border border-rose-100 shrink-0">
+                    {user.photoURL ? (
+                      <img src={user.photoURL} alt="Profile" className="h-full w-full object-cover" />
+                    ) : (
+                      <div className="h-full w-full bg-rose-200 text-rose-700 flex items-center justify-center text-xs font-bold">
+                        <UserIcon className="h-4 w-4" />
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="flex flex-col items-end shrink-0">
+                    <button
+                      onClick={handleLogin}
+                      disabled={authLoading}
+                      title="Login / Sign Up"
+                      aria-label="Login or Sign Up"
+                      className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-sm active:scale-95 transition disabled:opacity-60"
+                    >
+                      {authLoading ? (
+                        <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                      ) : (
+                        <UserIcon className="h-4 w-4 sm:h-5 sm:w-5" />
+                      )}
+                    </button>
 
-      {authError && (
-        <p className="text-[9px] text-rose-500 mt-0.5 max-w-[100px] truncate" title={authError}>
-          {authError}
-        </p>
-      )}
-    </div>
-  )}
-</div>
+                    {authError && (
+                      <p className="text-[9px] text-rose-500 mt-0.5 max-w-[100px] truncate" title={authError}>
+                        {authError}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
 
+              {/* DESKTOP PROFILE ICON (RIGHT CORNER) */}
+              <div className="hidden lg:flex items-center">
+                {user ? (
+                  <div className="flex items-center gap-2 bg-rose-50/50 border border-rose-100 rounded-full pl-1.5 pr-3 py-1">
+                    {user.photoURL ? (
+                      <img src={user.photoURL} alt="Profile" className="h-6 w-6 rounded-full object-cover" />
+                    ) : (
+                      <div className="h-6 w-6 bg-rose-200 text-rose-700 flex items-center justify-center rounded-full text-xs font-bold">
+                        <UserIcon className="h-3.5 w-3.5" />
+                      </div>
+                    )}
+                    <span className="text-xs font-medium text-gray-700 max-w-[80px] truncate">
+                      {user.displayName || 'User'}
+                    </span>
+                    <button onClick={handleLogout} title="Logout" className="text-gray-400 hover:text-rose-600 ml-1 transition">
+                      <LogOut className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                ) : (
+                  <div className="flex flex-col items-end shrink-0">
+                    <button
+                      onClick={handleLogin}
+                      disabled={authLoading}
+                      title="Login / Sign Up"
+                      aria-label="Login or Sign Up"
+                      className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-sm hover:opacity-90 active:scale-95 transition disabled:opacity-60"
+                    >
+                      {authLoading ? (
+                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                      ) : (
+                        <UserIcon className="h-5 w-5" />
+                      )}
+                    </button>
+
+                    {authError && (
+                      <p className="text-[11px] text-rose-500 mt-2 max-w-[280px] whitespace-normal break-words text-left">
+                        {authError}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
                                                     
