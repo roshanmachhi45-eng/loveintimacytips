@@ -574,22 +574,28 @@ return (
         <LogOut className="h-3.5 w-3.5" />
       </button>
     </div>
-  ) : (
+    ) : (
     <div className="flex flex-col items-end shrink-0">
-  <button
-    onClick={handleLogin}
-    disabled={authLoading}
-    className="bg-gradient-to-r from-rose-500 to-pink-500 text-white px-4 py-2 rounded-full text-xs sm:text-sm font-semibold shadow-sm hover:opacity-90 active:scale-95 transition disabled:opacity-60 whitespace-nowrap min-w-[125px] text-center"
-  >
-    {authLoading ? 'Signing in...' : 'Login / Sign Up'}
-  </button>
-  
-  {authError && (
-    <p className="text-[11px] text-rose-500 mt-2 max-w-[280px] whitespace-normal break-words text-left">
-      {authError}
-    </p>
-  )}        
-</div>
+      <button
+        onClick={handleLogin}
+        disabled={authLoading}
+        title="Login / Sign Up"
+        aria-label="Login or Sign Up"
+        className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-sm hover:opacity-90 active:scale-95 transition disabled:opacity-60"
+      >
+        {authLoading ? (
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+        ) : (
+          <UserIcon className="h-5 w-5" />
+        )}
+      </button>
+
+      {authError && (
+        <p className="text-[11px] text-rose-500 mt-2 max-w-[280px] whitespace-normal break-words text-left">
+          {authError}
+        </p>
+      )}
+    </div>
   )}
 </div>
 
@@ -1048,22 +1054,29 @@ return (
         </div>
       )}
     </div>
-  ) : (   
- <div className="flex flex-col items-end shrink-0">
-  <button
-    onClick={handleLogin}
-    disabled={authLoading}
-    className="bg-gradient-to-r from-rose-500 to-pink-500 text-white px-2 py-1.5 rounded-full text-[10px] font-bold shadow-sm active:scale-95 transition whitespace-nowrap disabled:opacity-60 text-center sm:px-3 sm:text-xs sm:min-w-[105px]"
-  >
-    {authLoading ? '...' : 'Login / Sign Up'}
-  </button>
-  {authError && (
-    <p className="text-[9px] text-rose-500 mt-0.5 max-w-[100px] truncate" title={authError}>
-      {authError}
-    </p>
+    ) : (
+    <div className="flex flex-col items-end shrink-0">
+      <button
+        onClick={handleLogin}
+        disabled={authLoading}
+        title="Login / Sign Up"
+        aria-label="Login or Sign Up"
+        className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-sm active:scale-95 transition disabled:opacity-60"
+      >
+        {authLoading ? (
+          <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+        ) : (
+          <UserIcon className="h-4 w-4 sm:h-5 sm:w-5" />
+        )}
+      </button>
+
+      {authError && (
+        <p className="text-[9px] text-rose-500 mt-0.5 max-w-[100px] truncate" title={authError}>
+          {authError}
+        </p>
+      )}
+    </div>
   )}
-</div>
- )}
 </div>
 
             </div>
