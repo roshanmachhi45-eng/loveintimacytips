@@ -14,16 +14,6 @@ export default function SituationshipQuiz() {
         description={quizData.seo.metaDescription}
         path={`/tools/${quizData.slug}`}
       />
-      <Helmet>
-        <title>{quizData.seo.metaTitle}</title>
-        <meta name="description" content={quizData.seo.metaDescription} />
-        <link rel="canonical" href={quizData.seo.canonical} />
-        <meta property="og:title" content={quizData.seo.metaTitle} />
-        <meta property="og:description" content={quizData.seo.metaDescription} />
-        <meta property="og:url" content={quizData.seo.canonical} />
-        <meta property="og:type" content="website" />
-      </Helmet>
-
       <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
         {/* 1. HERO HEADER */}
         <header className="mx-auto mb-8 max-w-2xl text-center">
