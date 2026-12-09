@@ -1,7 +1,7 @@
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { HeartHandshake, ShieldCheck } from 'lucide-react';
 import QuizEngine from '../../components/QuizEngine';
+import Seo from '../../components/Seo';
 import { QUIZZES_DATA } from '../../data/quizzesData';
 
 export default function SituationshipQuiz() {
@@ -9,6 +9,11 @@ export default function SituationshipQuiz() {
 
   return (
     <>
+      <Seo
+        title={quizData.seo.metaTitle}
+        description={quizData.seo.metaDescription}
+        path={`/tools/${quizData.slug}`}
+      />
       <Helmet>
         <title>{quizData.seo.metaTitle}</title>
         <meta name="description" content={quizData.seo.metaDescription} />
