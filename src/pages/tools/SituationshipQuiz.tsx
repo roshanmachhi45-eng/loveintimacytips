@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { HeartHandshake, ShieldCheck } from 'lucide-react';
 import QuizEngine from '../../components/QuizEngine';
@@ -6,6 +7,10 @@ import { QUIZZES_DATA } from '../../data/quizzesData';
 
 export default function SituationshipQuiz() {
   const quizData = QUIZZES_DATA.situationship;
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
 
   return (
     <>
@@ -112,15 +117,9 @@ export default function SituationshipQuiz() {
           </h3>
           <p className="mt-2 text-base leading-relaxed">
             People with an anxious attachment style often try to &ldquo;earn&rdquo; love. When a
-            partner pulls away, you work even harder to prove your worth. Want to see if this is
-            happening to you? Take our quick{' '}
-            <Link
-              to="/tools/anxious-attachment-test"
-              className="font-semibold text-[#E11D48] underline hover:text-rose-700"
-            >
-              Anxious Attachment Test
-            </Link>{' '}
-            to learn how you bond in love.
+            partner pulls away, you work even harder to prove your worth. Understanding your{' '}
+            <strong>anxious attachment style</strong> helps you break this cycle and build calm,
+            secure bonds.
           </p>
 
           <h3 className="mt-5 text-lg font-bold text-gray-900">
@@ -129,15 +128,8 @@ export default function SituationshipQuiz() {
           <p className="mt-2 text-base leading-relaxed">
             Many people date the person they <em>hope</em> someone will become. You tell yourself,
             <em>&ldquo;Once work slows down, they will commit.&rdquo;</em> Here is the truth: when
-            someone truly wants you, they make time. They do not leave you guessing. You can also
-            spot early warning signs with our{' '}
-            <Link
-              to="/tools/dating-red-flag-test"
-              className="font-semibold text-[#E11D48] underline hover:text-rose-700"
-            >
-              Dating Red Flag Test
-            </Link>
-            .
+            someone truly wants you, they make time. They do not leave you guessing or ignore early{' '}
+            <strong>dating red flags</strong>.
           </p>
 
           <h2 className="mt-9 text-2xl font-extrabold text-gray-900">
