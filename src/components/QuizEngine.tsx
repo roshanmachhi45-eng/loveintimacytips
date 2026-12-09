@@ -9,10 +9,8 @@ import {
   Sparkles,
   BookOpen,
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import type { User } from 'firebase/auth';
+import { GoogleAuthProvider, signInWithPopup, type User } from 'firebase/auth';
 import type { QuizConfig } from '../data/quizzesData';
-
 interface QuizEngineProps {
   quizData: QuizConfig;
 }
@@ -111,14 +109,21 @@ export default function QuizEngine({ quizData }: QuizEngineProps) {
     }
   };
 
+  const [savingLoading, setSavingLoading] = useState(false);
   const handleSaveToProfile = async () => {
+    setSavingLoading(true);
     try {
-      if (!user) {
-        const { signInWithGoogle } = await import('../firebase');
-        await signInWithGoogle();
+      let currentUser = user;
+      if (!currentUser) {
+        const { auth } = await import('../firebase');
+        const provider = new GoogleAuthProvider();
+        const result = await signInWithPopup(auth, provider);
+        currentUser = result.user;
+        setUser(currentUser);
       }
+
       const matched = getMatchedResult();
-      const savedKey = `loveons_quiz_${quizData.id}`;
+      const savedKey = `loveons_quiz_${quizData.id}_${currentUser.uid}`;
       localStorage.setItem(
         savedKey,
         JSON.stringify({
@@ -131,6 +136,8 @@ export default function QuizEngine({ quizData }: QuizEngineProps) {
       setSavedSuccess(true);
     } catch (error) {
       console.error('Save to profile error:', error);
+    } finally {
+      setSavingLoading(false);
     }
   };
 
@@ -287,43 +294,19 @@ export default function QuizEngine({ quizData }: QuizEngineProps) {
                   <button
                     type="button"
                     onClick={handleSaveToProfile}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-rose-200 bg-white px-5 py-3.5 text-sm font-bold text-[#E11D48] shadow-sm transition hover:bg-rose-50 active:scale-[0.99]"
+                    disabled={savingLoading}
+                    className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-rose-200 bg-white px-5 py-3.5 text-sm font-bold text-[#E11D48] shadow-sm transition hover:bg-rose-50 active:scale-[0.99] disabled:opacity-60"
                   >
                     <BookmarkCheck className="h-4 w-4" />
-                    {savedSuccess
-                      ? 'Saved to Loveons Profile!'
-                      : user
-                        ? 'Save to My Loveons Profile'
-                        : 'Login to Save Result'}
+                    {savingLoading
+                      ? 'Connecting...'
+                      : savedSuccess
+                        ? 'Saved to Loveons Profile!'
+                        : user
+                          ? 'Save to My Loveons Profile'
+                          : 'Login to Save Result'}
                   </button>
                 </div>
-
-                {/* Non-Intrusive $3.99 PDF Guide Offer */}
-                {pdfOffer && (
-                  <div className="mt-6 rounded-2xl border border-rose-200 bg-white p-5">
-                    <div className="flex items-start gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-[#E11D48]">
-                        <BookOpen className="h-5 w-5" />
-                      </div>
-                      <div className="flex-1">
-                        <span className="text-xs font-extrabold uppercase tracking-wider text-[#E11D48]">
-                          Recommended Workbook • {pdfOffer.price}
-                        </span>
-                        <h4 className="mt-0.5 text-base font-extrabold text-gray-900">
-                          {pdfOffer.title}
-                        </h4>
-                        <p className="mt-1 text-sm text-gray-600">{pdfOffer.description}</p>
-                        <Link
-                          to={pdfOffer.link}
-                          className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-rose-50 px-4 py-2 text-xs font-bold text-[#E11D48] transition hover:bg-rose-100"
-                        >
-                          {pdfOffer.ctaText}
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                )}
 
                 {/* Retake Button */}
                 <div className="mt-6 text-center">
