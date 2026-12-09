@@ -5,10 +5,10 @@ import {
   Calculator,
   Eye,
   Heart,
+  HeartHandshake,
   Sparkles,
   X,
 } from 'lucide-react';
-
 import InputCard from '../components/InputCard';
 import ResultsDisplay from '../components/ResultsDisplay';
 import BlogSection from '../components/BlogSection';
@@ -667,6 +667,51 @@ const closeCosmicTarot = () => {
           ================================================= */}
 
           <div className="grid grid-cols-2 gap-3 sm:gap-4">
+           {/* =================================================
+                SITUATIONSHIP QUIZ CARD (TOP PRIORITY)
+            ================================================= */}
+
+            <button
+              type="button"
+              onClick={() => navigate('/tools/situationship-quiz')}
+              aria-label="Take Am I in a Situationship Quiz"
+              className="group relative h-full overflow-hidden rounded-[1.75rem] border border-rose-200 bg-white/90 p-3 text-left shadow-[0_12px_40px_rgba(225,29,72,0.10)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-rose-300 hover:shadow-[0_20px_50px_rgba(225,29,72,0.18)] focus:outline-none focus:ring-2 focus:ring-rose-400 focus:ring-offset-2 sm:p-6"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-rose-200/40 blur-3xl transition-transform duration-500 group-hover:scale-125"
+              />
+
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-10 -left-10 h-28 w-28 rounded-full bg-pink-100/50 blur-3xl"
+              />
+
+              <div className="relative">
+                <div className="mb-3 flex items-start justify-between sm:mb-5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#E11D48] to-pink-500 text-white shadow-lg shadow-rose-200 sm:h-12 sm:w-12">
+                    <HeartHandshake className="h-5 w-5 sm:h-6 sm:w-6" />
+                  </div>
+
+                  <span className="rounded-full border border-rose-200 bg-[#FFF5F7] px-2.5 py-1 text-[11px] font-bold text-[#E11D48]">
+                    2-Min Quiz
+                  </span>
+                </div>
+
+                <h3 className="font-display text-sm font-bold text-slate-900 sm:text-xl">
+                  Situationship Quiz
+                </h3>
+
+                <p className="mt-2 max-w-sm text-xs leading-5 text-slate-500 sm:text-sm">
+                  Not sure if you are dating or stuck in a gray zone? Take our 10-question clarity test.
+                </p>
+
+                <div className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-[#E11D48] transition-colors group-hover:text-rose-700 sm:mt-5 sm:gap-1.5 sm:text-sm">
+                  Take Situationship Quiz
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </div>
+              </div>
+            </button>
 
             {/* =================================================
                 LOVE CALCULATOR CARD
