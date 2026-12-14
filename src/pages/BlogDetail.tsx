@@ -1136,6 +1136,128 @@ useLayoutEffect(() => {
             seoImage,
             canonicalUrl,
         ]);
+        const faqStructuredData = useMemo(() => {
+        if (!post || !post.content) {
+            return null;
+        }
+
+        const faqs: { question: string; answer: string }[] = [];
+
+        if (typeof post.content === 'object' && Array.isArray(post.content.content)) {
+            let inFaqSection = false;
+            let currentQuestion = '';
+            let currentAnswer: string[] = [];
+
+            for (const block of post.content.content) {
+                const text =
+                    block.content
+                        ?.map((c: any) => c.value || '')
+                        .join('')
+                        .trim() || '';
+
+                if (block.nodeType === 'heading-2') {
+                    if (inFaqSection && currentQuestion && currentAnswer.length > 0) {
+                        faqs.push({
+                            question: currentQuestion,
+                            answer: currentAnswer.join(' '),
+                        });
+                    }
+                    inFaqSection = text.toLowerCase().includes('frequently asked questions');
+                    currentQuestion = '';
+                    currentAnswer = [];
+                    continue;
+                }
+
+                if (!inFaqSection) continue;
+
+                if (block.nodeType === 'heading-3') {
+                    if (currentQuestion && currentAnswer.length > 0) {
+                        faqs.push({
+                            question: currentQuestion,
+                            answer: currentAnswer.join(' '),
+                        });
+                    }
+                    currentQuestion = text.replace(/^\d+[\.\)]\s*/, '');
+                    currentAnswer = [];
+                } else if (block.nodeType === 'paragraph' && currentQuestion && text) {
+                    const cleanAnswer = text.replace(/^A[\.\:\)]\s*/i, '');
+                    currentAnswer.push(cleanAnswer);
+                }
+            }
+
+            if (inFaqSection && currentQuestion && currentAnswer.length > 0) {
+                faqs.push({
+                    question: currentQuestion,
+                    answer: currentAnswer.join(' '),
+                });
+            }
+        } else if (typeof post.content === 'string') {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(post.content, 'text/html');
+            const elements = Array.from(doc.body.children);
+            let inFaqSection = false;
+            let currentQuestion = '';
+            let currentAnswer: string[] = [];
+
+            for (const el of elements) {
+                const tag = el.tagName.toLowerCase();
+                const text = el.textContent?.trim() || '';
+
+                if (tag === 'h2') {
+                    if (inFaqSection && currentQuestion && currentAnswer.length > 0) {
+                        faqs.push({
+                            question: currentQuestion,
+                            answer: currentAnswer.join(' '),
+                        });
+                    }
+                    inFaqSection = text.toLowerCase().includes('frequently asked questions');
+                    currentQuestion = '';
+                    currentAnswer = [];
+                    continue;
+                }
+
+                if (!inFaqSection) continue;
+
+                if (tag === 'h3') {
+                    if (currentQuestion && currentAnswer.length > 0) {
+                        faqs.push({
+                            question: currentQuestion,
+                            answer: currentAnswer.join(' '),
+                        });
+                    }
+                    currentQuestion = text.replace(/^\d+[\.\)]\s*/, '');
+                    currentAnswer = [];
+                } else if (tag === 'p' && currentQuestion && text) {
+                    const cleanAnswer = text.replace(/^A[\.\:\)]\s*/i, '');
+                    currentAnswer.push(cleanAnswer);
+                }
+            }
+
+            if (inFaqSection && currentQuestion && currentAnswer.length > 0) {
+                faqs.push({
+                    question: currentQuestion,
+                    answer: currentAnswer.join(' '),
+                });
+            }
+        }
+
+        if (faqs.length === 0) {
+            return null;
+        }
+
+        return {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: faqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: faq.answer,
+                },
+            })),
+        };
+    }, [post]);
 
     if (loading) {
         return (
@@ -1187,6 +1309,14 @@ useLayoutEffect(() => {
                             JSON.stringify(
                                 structuredData
                             ),
+                    }}
+                />
+            )}
+                        {faqStructuredData && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify(faqStructuredData),
                     }}
                 />
             )}
