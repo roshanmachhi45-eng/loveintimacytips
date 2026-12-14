@@ -1086,7 +1086,9 @@ useLayoutEffect(() => {
 
                     name:
                         post.author ||
-                        'Loveons Editorial',
+                        'Rocksy',
+
+                    url: `${BRAND.domain}/about`,
                 },
 
                 publisher: {
@@ -1544,19 +1546,6 @@ useLayoutEffect(() => {
                                 </span>
                             )}
                         </div>
-
-                        {post.tags?.length > 0 && (
-                            <div className="mt-8 flex flex-wrap gap-2">
-                                {post.tags.map((tag) => (
-                                    <span
-                                        key={tag}
-                                        className="rounded-full bg-rose-50 px-3 py-1 text-xs font-medium text-rose-500"
-                                    >
-                                        #{tag}
-                                    </span>
-                                ))}
-                            </div>
-                        )}
 
                         {post.enableChatGame &&
                             post.chatGameData?.questions &&
