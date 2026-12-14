@@ -450,49 +450,12 @@ export default function BlogDetail() {
               sessionStorage.setItem('loveons:blog-history', JSON.stringify(blogHistory));
             } 
 
-            // 2. Cosmic Tarot के लिए
-            if (href.includes('tarot')) {
-                e.preventDefault();
-                e.stopPropagation();
-                sessionStorage.setItem(
-                    'loveons:tool-return',
-                    JSON.stringify({
-                        path: window.location.pathname,
-                        scrollY: window.scrollY,
-                    })
-                );
-                               
-                navigate('/');
-                
-                window.setTimeout(() => {
-                    window.dispatchEvent(
-                        new CustomEvent('loveons:open-cosmic-tarot')
-                    );
-                }, 400);
-
-                return;
-            }
-
-            // 3. Lover Astro Card के लिए
-            if (href.includes('lover-astro-card')) {
-                e.preventDefault();
-                e.stopPropagation();
-                sessionStorage.setItem(
-                    'loveons:tool-return',
-                    JSON.stringify({
-                        path: window.location.pathname,
-                        scrollY: window.scrollY,
-                    })
-                );
-
-                navigate('/lover-astro-card');
-                return;
-            }
-
-            // 4. Love Calculator के लिए
+            // सभी टूल्स को सीधे उनके असली URL पर खोलें (SEO Friendly)
             if (
+                href.includes('/tools/tarot') ||
                 href.includes('/tools/love-calculator') ||
-                href.includes('/love-calculator')
+                href.includes('/tools/situationship-quiz') ||
+                href.includes('/lover-astro-card')
             ) {
                 e.preventDefault();
                 e.stopPropagation();
@@ -504,14 +467,8 @@ export default function BlogDetail() {
                     })
                 );
 
-                navigate('/');
-                                                
-                window.setTimeout(() => {
-                    window.dispatchEvent(
-                        new CustomEvent('loveons:open-calculator')
-                    );
-                }, 400);
-
+                const cleanPath = href.replace(/^https?:\/\/(www\.)?loveons\.com/, '');
+                navigate(cleanPath);
                 return;
             }
         };
