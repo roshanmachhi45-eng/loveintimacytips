@@ -1945,6 +1945,37 @@ if (block.nodeType.startsWith('heading-')) {
                                 </div>
                             )}
                     </article>
+                    {/* Author Bio Box */}
+                    <div className="mt-8 rounded-2xl border border-rose-100 bg-rose-50/40 p-5 sm:p-6">
+                        <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-start sm:text-left">
+                            <img
+                                src="/images/rocksy-avatar.webp"
+                                alt=""
+                                width={64}
+                                height={64}
+                                className="h-16 w-16 flex-shrink-0 rounded-full border-2 border-white object-cover shadow-sm"
+                            />
+                            <div>
+                                <div className="mb-1 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+                                    <h3 className="font-display text-base font-bold text-gray-800">
+                                        {post.author || 'Rocksy'}
+                                    </h3>
+                                    <span className="rounded-full bg-rose-100 px-2.5 py-0.5 text-[11px] font-semibold text-rose-600">
+                                        Founder at Loveons
+                                    </span>
+                                </div>
+                                <p className="text-xs leading-6 text-gray-600 sm:text-sm">
+                                    At 35 years old I built Loveons after living through the real highs and lows of modern romance. I believe honest advice comes from real life experience rather than a textbook degree. Here I share practical tips to help you quit dating apps build real confidence and meet someone special in everyday places.
+                                </p>
+                                <Link
+                                    to="/about"
+                                    className="mt-2 inline-block text-xs font-semibold text-rose-500 hover:text-rose-600"
+                                >
+                                    Read my full story →
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
 
                     <div className="pt-6 mt-8 border-t border-gray-100 flex justify-end">
                         <BlogShare
